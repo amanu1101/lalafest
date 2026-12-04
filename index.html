@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lala Fest · Kids Career Festival · Addis Ababa</title>
+<meta name="description" content="Lala Fest: a one-day festival where kids aged 6–14 try real careers. Addis Ababa, 2027.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦁</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700;800&family=Poppins:wght@400;500;700;800&display=swap">
+<style>
+:root{--sun:#FFC21A;--coral:#FF5A4E;--sky:#2EB6FF;--leaf:#1FC46B;--grape:#7B4DFF;--navy:#1B1F4B;--cream:#FFF8EA;--bw:min(38vw,400px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,'Noto Sans Ethiopic',sans-serif;color:var(--navy);background:var(--sky);font-size:17px;line-height:1.6;overflow-x:hidden}
+html[lang=am] body{font-family:'Noto Sans Ethiopic',Poppins,sans-serif;line-height:1.75;font-size:18px}
+main{position:relative;z-index:2}
+#lang{position:fixed;top:14px;left:14px;z-index:20;border:3px solid var(--navy);background:var(--cream);color:var(--navy);font:700 14px Poppins,sans-serif;padding:8px 16px;border-radius:99px;cursor:pointer}
+#blobwrap{position:fixed;z-index:5;left:50%;top:50%;width:var(--bw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+#blobwrap svg{width:100%;height:100%;overflow:visible}
+#em{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--bw)*.42);line-height:1}
+#confetti span,.pop{position:fixed;border-radius:30%;pointer-events:none}
+#confetti span{z-index:0;opacity:.8}.pop{z-index:30}
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:90px 6vw 40px;max-width:min(62vw,760px)}
+.hero h1{font-size:clamp(5.5rem,17vw,12rem);line-height:.9;font-weight:800;letter-spacing:-.04em}
+.hero h1 span{display:inline-block;color:var(--c);-webkit-text-stroke:3px var(--navy);paint-order:stroke fill}
+.pill{display:inline-block;align-self:flex-start;background:var(--navy);color:#fff;font-weight:800;letter-spacing:.5em;padding:6px 28px 6px 34px;border-radius:99px;margin:8px 0 22px}
+.sub{font-size:clamp(1.2rem,2.6vw,1.7rem);font-weight:700;max-width:30ch}
+.date{font-weight:800;margin-top:14px}.venue{font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;background:var(--coral);color:#fff;font-weight:700;padding:14px 28px;border-radius:99px;text-decoration:none;border:3px solid var(--navy);cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.94)}.btn:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.btn.ghost{background:transparent;color:var(--navy)}.btn.navy{background:var(--navy)}.btn.ghost.light{background:var(--cream)}
+.btn:focus-visible,#lang:focus-visible{outline:4px solid var(--navy);outline-offset:3px}
+/* marquee */
+.marq{position:relative;z-index:2;overflow:hidden;background:var(--navy);color:#fff;padding:14px 0;transform:rotate(-1.4deg);margin:-10px -2vw 0;white-space:nowrap}
+.marq div{display:inline-block;animation:mq 38s linear infinite;font-weight:800;font-size:1.25rem}
+.marq.rev div{animation-direction:reverse}.marq span{margin:0 22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+.pad{min-height:100vh;display:grid;align-items:center;padding:110px 6vw;border-radius:56px 56px 0 0;margin-top:-30px;position:relative}
+.cream{background:var(--cream)}.grape{background:#B9A2FF}.coral{background:#FF8A7F}.sun{background:#FFE08A}
+.copy{width:min(46vw,560px)}.copy.R{margin-left:auto}
+.center{text-align:center;max-width:980px;margin:0 auto;width:100%}
+h2{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.1;font-weight:800;margin-bottom:16px}
+.lead{font-size:1.15rem;margin-bottom:26px}
+.tiles{display:grid;gap:16px}
+.tile{display:flex;gap:16px;align-items:center;background:#fff;border:3px solid var(--navy);border-radius:26px;padding:16px 20px;transition:transform .25s}
+.tile:hover{transform:rotate(-1.5deg) scale(1.03)}
+.tile i{font-style:normal;font-size:2.2rem;flex:none;display:grid;place-items:center;animation:wig 3s ease-in-out infinite}
+.tile:nth-child(2) i{animation-delay:.4s}.tile:nth-child(3) i{animation-delay:.8s}.tile:nth-child(4) i{animation-delay:1.2s}
+@keyframes wig{50%{transform:rotate(14deg) scale(1.15)}}
+.tile b{display:block;line-height:1.3}.tile span{font-size:.95rem}
+.two{grid-template-columns:1fr 1fr}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.fact{background:var(--f);color:var(--t);border:3px solid var(--navy);border-radius:24px;padding:14px 10px;text-align:center;line-height:1.2}
+.fact b{display:block;font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:800}.fact span{font-size:.85rem;font-weight:700}
+.faqs{display:grid;gap:12px}
+.faq{background:#fff;border:3px solid var(--navy);border-radius:26px;overflow:hidden}
+.faq button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;width:100%;padding:12px 20px;font-weight:700}
+.faq button:focus-visible{outline:4px solid var(--navy);outline-offset:-6px}
+.faq button svg{flex:none}.faq button::after{content:'+';margin-left:auto;font-size:1.8rem;line-height:1;transition:transform .3s}
+.faq.open button::after{transform:rotate(45deg)}
+.faq .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}.faq.open .a{grid-template-rows:1fr}
+.faq .a p{overflow:hidden;min-height:0}.faq .a span{display:block;padding:0 20px 16px 74px;font-size:.95rem}
+/* careers stage */
+#careers{height:720vh;background:#FFE08A;border-radius:56px 56px 0 0;margin-top:-30px;position:relative}
+.stage{position:sticky;top:0;height:100vh;display:grid;align-items:center;padding:0 6vw}
+.count{font-weight:800;font-size:1.4rem}.count b{font-size:3.2rem;line-height:1;color:var(--coral)}
+#cname{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.05;font-weight:800;margin:6px 0 14px;min-height:2.2em}
+.inv{font-weight:500;min-height:4.2em}.inv b{font-weight:800}
+#dots{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+#dots i{width:12px;height:12px;border-radius:50%;background:var(--navy);opacity:.25;transition:.3s}
+#dots i.on{opacity:1;transform:scale(1.7);background:var(--coral)}
+.hint{font-size:.9rem;opacity:.75}
+/* partners */
+#plist{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+#plist span{background:#fff;border:3px solid var(--navy);border-radius:99px;padding:8px 18px;font-weight:700;font-size:.95rem}
+footer{position:relative;z-index:2;background:var(--navy);color:#fff;padding:40px 6vw;text-align:center}
+footer a{color:var(--sun);font-weight:700}footer p{opacity:.7;margin-top:8px;font-size:.9rem}
+.join{align-items:end;padding-bottom:12vh}
+@media(max-width:760px){
+ :root{--bw:70vw}
+ .hero,.copy{max-width:100%;width:100%}.hero{padding-bottom:30vw}
+ .pad{padding:80px 6vw}.two{grid-template-columns:1fr}.facts{gap:8px}.fact span{font-size:.75rem}.faq .a span{padding-left:20px}.join{padding-bottom:10vh}
+ .stage{align-items:end;padding-bottom:9vh}#cname{min-height:2.3em}
+ #about,#parents{align-items:start;padding-top:110px}
+}
+@media(prefers-reduced-motion:reduce){.marq div,.tile i{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<button id="lang" aria-label="Switch language">EN · አማ</button>
+<div id="blobwrap" aria-hidden="true">
+  <svg viewBox="0 0 200 200"><path id="blob" fill="#FFC21A" stroke="#1B1F4B" stroke-width="5"/>
+  <g id="face" fill="#1B1F4B"><circle cx="76" cy="92" r="8"/><circle cx="124" cy="92" r="8"/><circle cx="79" cy="89" r="2.6" fill="#fff"/><circle cx="127" cy="89" r="2.6" fill="#fff"/>
+  <path d="M74 118Q100 144 126 118" fill="none" stroke="#1B1F4B" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="60" cy="112" r="9" fill="#FF7EB6"/><circle cx="140" cy="112" r="9" fill="#FF7EB6"/></g></svg>
+  <div id="em"></div>
+</div>
+<div id="confetti" aria-hidden="true"></div>
+<main>
+<section id="hero" class="hero" data-m="0" data-pos="r">
+  <h1 aria-label="Lala Fest"><span style="--c:#FF5A4E">L</span><span style="--c:#FFC21A">a</span><span style="--c:#fff">l</span><span style="--c:#1FC46B">a</span></h1>
+  <p class="pill">FEST</p>
+  <p class="sub" data-t="hero_sub"></p>
+  <p class="date" data-t="date"></p><p class="venue" data-t="venue"></p>
+  <div class="btns"><a class="btn" data-form="waitlist" data-t="cta1"></a><a class="btn ghost" data-form="partner" data-t="cta2"></a></div>
+</section>
+<div class="marq" aria-hidden="true"><div class="mq"></div></div>
+<section id="about" class="pad cream" data-m="1" data-e="🎈" data-pos="l">
+  <div class="copy R"><h2 data-t="about_h"></h2><p class="lead" data-t="about_p"></p>
+  <div class="tiles"><div class="tile"><i>🛠️</i><p><b data-t="t1"></b><span data-t="d1"></span></p></div><div class="tile"><i>🤝</i><p><b data-t="t2"></b><span data-t="d2"></span></p></div><div class="tile"><i>🚀</i><p><b data-t="t3"></b><span data-t="d3"></span></p></div></div></div>
+</section>
+<section id="careers" data-pos="k">
+  <div class="stage"><div class="copy R">
+    <h2 data-t="careers_h"></h2>
+    <p class="count"><b id="cn">01</b> / 17</p>
+    <h3 id="cname"></h3>
+    <p class="inv"><b data-t="inv"></b> <span id="cpart"></span></p>
+    <div id="dots"></div><p class="hint" data-t="careers_p"></p>
+  </div></div>
+</section>
+<section id="parents" class="pad cream" data-m="30" data-pos="p">
+  <div class="copy"><h2 data-t="parents_h"></h2><p class="lead" data-t="parents_p"></p>
+  <div class="facts"><div class="fact" style="--f:#FF5A4E;--t:#fff"><b>6–14</b><span data-t="f1"></span></div><div class="fact" style="--f:#2EB6FF;--t:#1B1F4B"><b data-n="1">1</b><span data-t="f2"></span></div><div class="fact" style="--f:#FFC21A;--t:#1B1F4B"><b data-n="17">17</b><span data-t="f3"></span></div></div>
+  <div class="faqs"><div class="faq open"><button aria-expanded="true"><svg viewBox="0 0 42 42" width="40" height="40"><g stroke="#1B1F4B" stroke-width="2.5"><circle cx="15" cy="16" r="9" fill="#FF5A4E"/><circle cx="27" cy="16" r="9" fill="#FFC21A"/><circle cx="21" cy="27" r="9" fill="#2EB6FF"/></g></svg><span data-t="q1"></span></button><div class="a"><p><span data-t="a1"></span></p></div></div><div class="faq"><button aria-expanded="false"><svg viewBox="0 0 42 42" width="40" height="40"><circle cx="21" cy="21" r="16" fill="#1FC46B" stroke="#1B1F4B" stroke-width="2.5"/><path d="M21 10v11l7 5" fill="none" stroke="#1B1F4B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="q2"></span></button><div class="a"><p><span data-t="a2"></span></p></div></div><div class="faq"><button aria-expanded="false"><svg viewBox="0 0 42 42" width="40" height="40"><path d="M21 3C13 3 9 9 9 15c0 9 12 23 12 23s12-14 12-23C33 9 29 3 21 3Z" fill="#FF7EB6" stroke="#1B1F4B" stroke-width="2.5"/><circle cx="21" cy="15" r="5" fill="#fff" stroke="#1B1F4B" stroke-width="2.5"/></svg><span data-t="q3"></span></button><div class="a"><p><span data-t="a3"></span></p></div></div><div class="faq"><button aria-expanded="false"><svg viewBox="0 0 42 42" width="40" height="40"><path d="M4 10h34v7a4 4 0 0 0 0 8v7H4v-7a4 4 0 0 0 0-8Z" fill="#FFC21A" stroke="#1B1F4B" stroke-width="2.5" stroke-linejoin="round"/><path d="M27 13v16" stroke="#1B1F4B" stroke-width="2.5" stroke-dasharray="3 3"/></svg><span data-t="q4"></span></button><div class="a"><p><span data-t="a4"></span></p></div></div></div>
+  <div class="btns"><a class="btn" data-form="waitlist" data-t="cta1"></a></div></div>
+</section>
+<section id="partners" class="pad grape" data-m="40" data-e="🤝" data-pos="t">
+  <div class="center"><h2 data-t="partners_h"></h2><p class="lead" data-t="partners_p"></p><div id="plist"></div></div>
+</section>
+<div class="marq rev" aria-hidden="true"><div class="mq"></div></div>
+<section id="join" class="pad coral join" data-m="50" data-e="🎉" data-pos="c">
+  <div class="center"><h2 data-t="join_h"></h2><p class="lead" data-t="join_p"></p>
+  <div class="btns" style="justify-content:center"><a class="btn navy" data-form="waitlist" data-t="cta1"></a><a class="btn ghost light" data-form="partner" data-t="cta2"></a></div></div>
+</section>
+</main>
+<footer><span data-t="contact"></span> <a id="mail"></a><p>© 2027 Lala Fest · Addis Ababa</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// ===== Edit these =====
+const FORMS={waitlist:'#',partner:'#'}; // paste your two Google Form links here
+const EMAIL='amanu1101@gmail.com';       // placeholder email
+// ======================
+const C=[
+['Pilot & Flight Attendant','ፓይለት እና የበረራ አስተናጋጅ','✈️','Ethiopian Airlines'],
+['Engineer','መሐንዲስ','🏗️','Yencomad Construction, MIDROC, local engineering & construction firms'],
+['Driver & Transport Planner','ሹፌር እና የትራንስፖርት ዕቅድ አውጪ','🚌','Anbessa City Bus Service Enterprise, city transport partners'],
+['TV & Radio Presenter','የቲቪ እና ሬዲዮ አቅራቢ','🎙️','EBS TV, Kana TV, Bisrat FM, Arada FM, local media & audio studios'],
+['Artist / Painter','ሰዓሊ','🎨','Selam Kids, local galleries & visual artists'],
+['Tech & Robotics Specialist','የቴክኖሎጂ እና ሮቦቲክስ ባለሙያ','🤖','Tech hubs, STEM academies, coding programs (e.g., AddisCoder)'],
+['Banker','የባንክ ባለሙያ','🏦','CBE, Dashen Bank, Awash Bank, Bank of Abyssinia, telebirr'],
+['Telecom Engineer','የቴሌኮም መሐንዲስ','📡','Ethio telecom, Safaricom Telecommunications Ethiopia'],
+['Doctor & Nurse','ሐኪም እና ነርስ','🩺','Pediatric & dental clinics, hospitals'],
+['Chef','ምግብ አብሳይ','🍳','Hotels, restaurants, cafes (e.g., Tomoca), culinary programs'],
+['Soldier & Rescue Officer','ወታደር እና አድን ሠራተኛ','🚑','National defense & emergency response units'],
+['Firefighter','የእሳት አደጋ ሠራተኛ','🚒','City fire & emergency services'],
+['Teacher','መምህር','📚','International & local schools, early childhood educators, Selam Kids'],
+['Judge','ዳኛ','⚖️','Legal associations, law firms, civic education initiatives'],
+['Fashion Designer','የፋሽን ዲዛይነር','👗','Ethiopian textile, apparel & kids\' clothing brands'],
+['Athlete','አትሌት','🏅','Ethiopian Athletics Federation, running clubs, sports academies, Saint George'],
+['Event Organizer','የዝግጅት አዘጋጅ','🎪','Event & creative agencies (e.g., CRAFT Addis network)']];
+const T={en:{hero_sub:'The day kids try real careers, by playing them.',date:'Saturday, January 30, 2027 (tentative)',venue:'Venue and time: coming soon',cta1:'Join the waitlist',cta2:'Become a partner',
+about_h:'A playground of careers',about_p:'Kids aged 6–14 try real jobs at booths run by real Ethiopian companies.',t1:'Try it',d1:'Fly, cook, build and paint at real booths.',t2:'Meet the pros',d2:'Talk to people who do these jobs every day.',t3:'Dream big',d3:'Find out who you could become.',
+careers_h:'17 careers to try',careers_p:'Keep scrolling. Watch the shape change with every career.',inv:'Invited:',parents_h:'For parents',parents_p:'Quick answers before the big day.',f1:'ages',f2:'day, Jan 30',f3:'careers to try',q1:'Is it right for my child?',a1:'Yes. It is open to every child aged 6–14, whatever their gender, background or ability.',q2:'What will they do?',a2:'Short, hands-on activities at every booth, from flying and cooking to painting and coding.',q3:'When and where?',a3:'Saturday, January 30, 2027 (tentative), in Addis Ababa. Venue and time are coming soon.',q4:'How do we get a place?',a4:'There is no ticketing yet. Join the waitlist and we will contact you first.',
+p1:'Open to every child, whatever their age, gender, background or ability.',p2:'Short, hands-on activities at every booth.',p3:'One day, one venue in Addis Ababa. Details coming soon.',p4:'No ticketing yet. Join the waitlist and we will contact you.',
+partners_h:'Invited partners',partners_p:'Companies we have invited to run booths. Not all are confirmed yet.',join_h:'Be part of Lala Fest',join_p:'Parents: hear first. Businesses: show kids what you do.',contact:'Contact:',more:'+ many more soon'},
+am:{hero_sub:'ልጆች እውነተኛ ሙያዎችን በጨዋታ የሚሞክሩበት ቀን።',date:'ቅዳሜ፣ ጥር 22፣ 2019 ዓ.ም. (ጊዜያዊ)',venue:'ቦታ እና ሰዓት፦ በቅርቡ ይገለጻል',cta1:'ተጠባባቂ ዝርዝር ይቀላቀሉ',cta2:'አጋር ይሁኑ',
+about_h:'የሙያ መጫወቻ ሜዳ',about_p:'ከ6 እስከ 14 ዓመት ያሉ ልጆች በእውነተኛ የኢትዮጵያ ድርጅቶች ዳስ ውስጥ ሙያዎችን ይሞክራሉ።',t1:'ይሞክሩ',d1:'በእውነተኛ ዳስ ይብረሩ፣ ያብስሉ፣ ይገንቡ፣ ይሳሉ።',t2:'ባለሙያዎችን ያግኙ',d2:'ሥራውን በየቀኑ የሚሠሩ ሰዎችን ይተዋወቁ።',t3:'ትልቅ ያልሙ',d3:'ወደፊት ማን መሆን እንደሚችሉ ይወቁ።',
+careers_h:'17 ሙያዎች የሚሞከሩበት',careers_p:'ወደ ታች ይሸብልሉ። በእያንዳንዱ ሙያ ቅርጹ ሲቀየር ይመልከቱ።',inv:'የተጋበዙ፦',parents_h:'ለወላጆች',parents_p:'ከዝግጅቱ ቀን በፊት አጫጭር መልሶች።',f1:'ዕድሜ',f2:'ቀን፣ ጥር 22',f3:'የሚሞከሩ ሙያዎች',q1:'ለልጄ ይሆናል?',a1:'አዎ። ከ6 እስከ 14 ዓመት ላሉ ሁሉም ልጆች፣ ፆታ፣ አስተዳደግ ወይም አቅም ሳይለይ ክፍት ነው።',q2:'ምን ያደርጋሉ?',a2:'በእያንዳንዱ ዳስ አጫጭር፣ በእጅ የሚሠሩ ተግባራት፤ ከመብረር እስከ ማብሰል፣ ከመሳል እስከ ኮዲንግ።',q3:'መቼ እና የት?',a3:'ቅዳሜ፣ ጥር 22፣ 2019 ዓ.ም. (ጊዜያዊ)፣ አዲስ አበባ። ቦታ እና ሰዓት በቅርቡ ይገለጻል።',q4:'እንዴት ቦታ እናገኛለን?',a4:'ትኬት ገና አልተጀመረም። ተጠባባቂ ዝርዝሩን ይቀላቀሉ፤ መጀመሪያ እናነጋግርዎታለን።',
+p1:'ዕድሜ፣ ፆታ፣ አስተዳደግ ወይም አቅም ሳይለይ ለሁሉም ልጆች ክፍት ነው።',p2:'በእያንዳንዱ ዳስ አጫጭር፣ በእጅ የሚሠሩ ተግባራት።',p3:'አንድ ቀን፣ አዲስ አበባ ውስጥ አንድ ቦታ። ዝርዝሩ በቅርቡ ይገለጻል።',p4:'ትኬት ገና አልተጀመረም። ተጠባባቂ ዝርዝሩን ይቀላቀሉ፤ እናነጋግርዎታለን።',
+partners_h:'የተጋበዙ አጋሮች',partners_p:'ዳስ እንዲያቋቁሙ የጋበዝናቸው ድርጅቶች። ሁሉም ገና አልተረጋገጡም።',join_h:'የላላ ፌስት አካል ይሁኑ',join_p:'ወላጆች፦ መጀመሪያ ይወቁ። ድርጅቶች፦ ሥራዎን ለልጆች ያሳዩ።',contact:'ያግኙን፦',more:'+ ብዙ ሌሎችም በቅርቡ'}};
+let L='en',cur=-1;const $=s=>document.querySelector(s),A=!!window.gsap,R=matchMedia('(prefers-reduced-motion: reduce)').matches,M=matchMedia('(max-width:760px)');
+const COL=['#FFC21A','#FF5A4E','#2EB6FF','#1FC46B','#7B4DFF','#FF8A3D','#FF7EB6'],TINT=['#FFE08A','#FFB3AD','#A8E0FF','#A5EBC4','#CDBBFF','#FFC9A3','#FFC2DC'];
+// morphing blob: radius = 1 + 6 harmonics, every stop has its own mix
+const K='abcdef',S={a:.03,b:0,c:0,d:0,e:0,f:0},path=$('#blob');
+const shape=i=>Object.fromEntries([...K].map((k,j)=>[k,i<2?(j?0:.03):.085*Math.sin(i*1.9+j*2.3)]));
+const draw=()=>{let p='';for(let n=0;n<90;n++){const a=n/90*6.2832;let r=1;[...K].forEach((k,j)=>r+=S[k]*Math.cos((j+2)*a+j));p+=(n?'L':'M')+(100+72*r*Math.cos(a)).toFixed(1)+' '+(100+72*r*Math.sin(a)).toFixed(1)}path.setAttribute('d',p+'Z')};
+function morph(i,e){$('#face').style.opacity=e?0:1;const em=$('#em');em.textContent=e||'';if(!A)return;
+ gsap.to(S,{...shape(i),duration:R?0:1.2,ease:'elastic.out(1,.55)',onUpdate:draw});
+ gsap.to(path,{attr:{fill:COL[i%7]},duration:R?0:.6});
+ if(!R&&e)gsap.fromTo(em,{scale:.3,rotation:-25},{scale:1,rotation:0,duration:.8,ease:'back.out(2.2)'})}
+// the blob travels: it sits opposite the text of each section
+const POS={r:[26,0,1],p:[26,0,1],l:[-26,0,1],k:[-26,0,1],t:[38,-36,.45],c:[0,-30,.8]},POSM={r:[28,36,.38],p:[33,-40,.3],l:[33,-40,.3],k:[0,-20,.62],t:[0,0,0],c:[0,-24,.7]};
+function place(p){if(!A)return;const [x,y,s]=(M.matches?POSM:POS)[p];
+ gsap.to('#blobwrap',{x:x+'vw',y:y+'vh',scale:s,duration:R?0:1.1,ease:'power3.inOut',overwrite:'auto'})}
+function show(i){if(i===cur)return;cur=i;const c=C[i],set=()=>{$('#cname').textContent=c[L=='en'?0:1];$('#cpart').textContent=c[3];$('#cn').textContent=String(i+1).padStart(2,'0')};
+ document.querySelectorAll('#dots i').forEach((d,j)=>d.classList.toggle('on',j==i));
+ if(!A)return set();morph(i+2,c[2]);gsap.to('#careers',{backgroundColor:TINT[i%7],duration:.6});
+ gsap.timeline().to('#cname,#cpart',{y:-24,opacity:0,duration:R?0:.18}).add(set)
+  .fromTo('#cname,#cpart',{y:40,opacity:0,rotation:-3},{y:0,opacity:1,rotation:0,duration:R?0:.55,ease:'back.out(2)',stagger:.07})}
+function render(){document.documentElement.lang=L;cur=-1;
+ document.querySelectorAll('[data-t]').forEach(n=>n.textContent=T[L][n.dataset.t]);
+ const names=C.map(c=>c[2]+' '+c[L=='en'?0:1]).map(t=>`<span>${t}</span>`).join('');document.querySelectorAll('.mq').forEach(m=>m.innerHTML=names+names);
+ const P=['Ethiopian Airlines','Yencomad Construction','MIDROC','Anbessa City Bus','EBS TV','Kana TV','Bisrat FM','Arada FM','Selam Kids','AddisCoder','Commercial Bank of Ethiopia','Dashen Bank','Awash Bank','Bank of Abyssinia','telebirr','Ethio telecom','Safaricom Ethiopia','Tomoca','Ethiopian Athletics Federation','Saint George','CRAFT Addis',T[L].more];
+ $('#plist').innerHTML=P.map(p=>`<span>${p}</span>`).join('');
+ document.querySelectorAll('[data-form]').forEach(a=>{a.href=FORMS[a.dataset.form];if(FORMS[a.dataset.form]!='#'){a.target='_blank';a.rel='noopener'}});
+ $('#mail').textContent=EMAIL;$('#mail').href='mailto:'+EMAIL;
+ $('#dots').innerHTML=C.map(()=>'<i></i>').join('');show(0);wire()}
+function wire(){if(!A)return;ScrollTrigger.getAll().forEach(t=>t.kill());
+ document.querySelectorAll('[data-pos]').forEach(el=>ScrollTrigger.create({trigger:el,start:'top 55%',end:'bottom 55%',
+  onToggle:s=>{if(!s.isActive)return;place(el.dataset.pos);if(el.dataset.m!=null)morph(+el.dataset.m,el.dataset.e||'');else show(Math.max(cur,0))}}));
+ ScrollTrigger.create({trigger:'#careers',start:'top top',end:'bottom bottom',onUpdate:s=>show(Math.min(16,Math.floor(s.progress*17)))});
+ if(!R){gsap.from('#about .tile',{x:80,rotation:6,opacity:0,duration:.8,stagger:.12,ease:'back.out(1.8)',scrollTrigger:{trigger:'#about',start:'top 60%'}});
+ gsap.from('#parents .fact',{y:60,scale:.6,rotation:'random(-12,12)',opacity:0,duration:.8,stagger:.12,ease:'back.out(2)',scrollTrigger:{trigger:'#parents',start:'top 60%'}});
+ gsap.from('#parents .faq',{x:-60,opacity:0,duration:.7,stagger:.1,delay:.3,ease:'power3.out',scrollTrigger:{trigger:'#parents',start:'top 60%'}});
+ document.querySelectorAll('.fact b[data-n]').forEach(b=>{const o={v:0},n=+b.dataset.n;gsap.to(o,{v:n,duration:1.4,ease:'power2.out',onUpdate:()=>b.textContent=Math.round(o.v),scrollTrigger:{trigger:'#parents',start:'top 60%'}})});
+ gsap.from('#plist span',{scale:0,rotation:'random(-30,30)',opacity:0,duration:.6,stagger:.04,ease:'back.out(2)',scrollTrigger:{trigger:'#plist',start:'top 85%'}});
+ gsap.to('#plist span',{y:'random(-8,8)',duration:'random(2,4)',repeat:-1,yoyo:true,ease:'sine.inOut'});
+ gsap.from('#join h2,#join .lead,#join .btns',{y:50,opacity:0,duration:.7,stagger:.12,ease:'back.out(1.6)',scrollTrigger:{trigger:'#join',start:'top 50%'}})}}
+document.addEventListener('click',e=>{const b=e.target.closest('.faq button');if(!b)return;const f=b.parentElement,o=!f.classList.contains('open');document.querySelectorAll('.faq').forEach(x=>{x.classList.remove('open');x.firstChild.setAttribute('aria-expanded','false')});if(o){f.classList.add('open');b.setAttribute('aria-expanded','true')}});
+$('#lang').onclick=()=>{L=L=='en'?'am':'en';render()};
+if(A){gsap.registerPlugin(ScrollTrigger);gsap.set('#blobwrap',{xPercent:0});
+ // confetti burst on every button press
+ document.addEventListener('pointerdown',e=>{if(R||!e.target.closest('.btn'))return;for(let i=0;i<22;i++){const s=document.createElement('span'),z=8+Math.random()*10;s.className='pop';
+  Object.assign(s.style,{width:z+'px',height:z+'px',background:COL[i%7],left:e.clientX+'px',top:e.clientY+'px'});document.body.append(s);
+  gsap.to(s,{x:'random(-160,160)',y:'random(-200,60)',rotation:'random(-360,360)',opacity:0,duration:1.1,ease:'power2.out',onComplete:()=>s.remove()})}});
+ if(!R){const cf=$('#confetti');for(let i=0;i<14;i++){const s=document.createElement('span'),z=10+Math.random()*16;
+  Object.assign(s.style,{width:z+'px',height:z+'px',background:COL[i%7],left:Math.random()*95+'vw',top:Math.random()*95+'vh'});cf.append(s);
+  gsap.to(s,{y:'random(-40,40)',x:'random(-30,30)',rotation:'random(-90,90)',duration:'random(3,6)',repeat:-1,yoyo:true,ease:'sine.inOut'})}
+ gsap.to('#blobwrap svg',{y:-14,rotation:3,duration:3,repeat:-1,yoyo:true,ease:'sine.inOut'});
+ gsap.from('.hero h1 span',{y:-260,rotation:'random(-40,40)',opacity:0,duration:1.1,stagger:.15,ease:'bounce.out'});
+ gsap.from('.hero .pill,.hero .sub,.hero .date,.hero .venue,.hero .btns',{y:30,opacity:0,duration:.7,stagger:.12,delay:.7,ease:'back.out(1.6)'})}
+ place('r')}
+render();draw();
+</script>
+</body>
+</html>
