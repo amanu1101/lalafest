@@ -11,7 +11,7 @@
 :root{--sun:#FFC21A;--coral:#FF5A4E;--sky:#2EB6FF;--leaf:#1FC46B;--grape:#7B4DFF;--navy:#1B1F4B;--cream:#FFF8EA;--bw:min(38vw,400px)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:Poppins,'Noto Sans Ethiopic',sans-serif;color:var(--navy);background:var(--sky);font-size:17px;line-height:1.6;overflow-x:hidden}
+body{font-family:Poppins,'Noto Sans Ethiopic',sans-serif;color:var(--navy);background:var(--sky);font-size:17px;line-height:1.6;overflow-x:hidden;overflow-x:clip}
 html[lang=am] body{font-family:'Noto Sans Ethiopic',Poppins,sans-serif;line-height:1.75;font-size:18px}
 main{position:relative;z-index:2}
 #lang{position:fixed;top:14px;left:14px;z-index:20;border:3px solid var(--navy);background:var(--cream);color:var(--navy);font:700 14px Poppins,sans-serif;padding:8px 16px;border-radius:99px;cursor:pointer}
@@ -27,7 +27,7 @@ main{position:relative;z-index:2}
 .pill{display:inline-block;align-self:flex-start;background:var(--navy);color:#fff;font-weight:800;letter-spacing:.5em;padding:6px 28px 6px 34px;border-radius:99px;margin:8px 0 22px}
 .sub{font-size:clamp(1.2rem,2.6vw,1.7rem);font-weight:700;max-width:30ch}
 .date{font-weight:800;margin-top:14px}.venue{font-weight:500}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}#parents .btns{justify-content:flex-start}
 .btn{display:inline-block;background:var(--coral);color:#fff;font-weight:700;padding:14px 28px;border-radius:99px;text-decoration:none;border:3px solid var(--navy);cursor:pointer;transition:transform .15s}
 .btn:active{transform:scale(.94)}.btn:hover{transform:translateY(-3px) rotate(-1.5deg)}
 .btn.ghost{background:transparent;color:var(--navy)}.btn.navy{background:var(--navy)}.btn.ghost.light{background:var(--cream)}
@@ -63,30 +63,63 @@ h2{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.1;font-weight:800;margin-bot
 .faq.open button::after{transform:rotate(45deg)}
 .faq .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}.faq.open .a{grid-template-rows:1fr}
 .faq .a p{overflow:hidden;min-height:0}.faq .a span{display:block;padding:0 20px 16px 74px;font-size:.95rem}
-/* careers stage */
-#careers{height:720vh;background:#FFE08A;border-radius:56px 56px 0 0;margin-top:-30px;position:relative}
-.stage{position:sticky;top:0;height:100vh;display:grid;align-items:center;padding:0 6vw}
-.count{font-weight:800;font-size:1.4rem}.count b{font-size:3.2rem;line-height:1;color:var(--coral)}
-#cname{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.05;font-weight:800;margin:6px 0 14px;min-height:2.2em}
-.inv{font-weight:500;min-height:4.2em}.inv b{font-weight:800}
-#dots{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-#dots i{width:12px;height:12px;border-radius:50%;background:var(--navy);opacity:.25;transition:.3s}
-#dots i.on{opacity:1;transform:scale(1.7);background:var(--coral)}
-.hint{font-size:.9rem;opacity:.75}
+/* carousels */
+.pad{grid-template-columns:minmax(0,1fr)}.wrap{width:100%;min-width:0}.sh{max-width:min(50vw,560px)}.hint{font-size:.95rem;opacity:.8}
+.ctl{display:flex;gap:12px;margin-top:14px}
+.ctl button{width:58px;height:58px;border-radius:50%;border:3px solid var(--navy);background:#fff;color:var(--navy);font:800 26px Poppins,sans-serif;cursor:pointer;transition:transform .15s}
+.ctl button:hover{transform:scale(1.12) rotate(-6deg)}.ctl button:active{transform:scale(.88)}.ctl button:focus-visible{outline:4px solid var(--navy);outline-offset:3px}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:6vw;padding:34px 6vw 40px;margin:18px -6vw 0;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(74vw,300px);scroll-snap-align:center;background:#fff;border:3px solid var(--navy);border-radius:30px;padding:22px;transition:transform .35s,background .35s}
+.card.on{transform:translateY(-14px) rotate(-1.5deg);background:var(--cream)}
+.card i{font-style:normal;font-size:3.4rem;display:block;line-height:1.1}
+.card b{display:block;font-size:1.3rem;line-height:1.25;margin:10px 0 6px}.card small{display:block;font-weight:500;font-size:.88rem;min-height:3.6em}
+.tag{display:inline-block;background:var(--c);border:2px solid var(--navy);border-radius:99px;padding:2px 12px;font-weight:700;font-size:.8rem}
+.skyl{background:#A8E0FF;overflow:hidden}
+#play .card i{animation:bnc 1.8s ease-in-out infinite}#play .card:nth-child(2n) i{animation-delay:.5s}#play .card:nth-child(3n) i{animation-delay:1s}
+@keyframes bnc{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px) scale(1.08,.92)}}
+.bal{position:absolute;bottom:-150px;z-index:3;border:3px solid var(--navy);border-radius:50% 50% 50% 50%/58% 58% 42% 42%;cursor:pointer}
+.bal::before{content:'';position:absolute;left:22%;top:16%;width:18%;height:24%;background:#fff;opacity:.6;border-radius:50%;transform:rotate(25deg)}
+.bal::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:70px;background:var(--navy)}
+.stall{background:#fff;border:3px solid var(--navy);border-radius:30px;overflow:hidden}
+.awn{display:block;width:100%;height:56px;transform-origin:top;animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:skewX(-1.5deg)}}
+.sb{padding:20px 26px 28px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chips span{background:var(--c);border:2.5px solid var(--navy);border-radius:99px;padding:4px 14px;font-weight:700;font-size:.9rem}
+/* full-screen sliders */
+.stage{min-height:100vh;display:grid;align-items:center;touch-action:pan-y;user-select:none}
+.stage .copy{position:relative;z-index:2;pointer-events:none}
+.stage .copy button,.stage .dots i{pointer-events:auto}
+.count{font-weight:800;font-size:1.5rem}.count b{font-size:4rem;line-height:1;color:var(--coral)}
+.shead{font-size:1.05rem;font-weight:700;opacity:.7;margin:0 0 6px}
+.sname{font-size:clamp(2.6rem,6vw,5.2rem);line-height:1.04;font-weight:800;margin:8px 0 16px;min-height:2.1em}
+.sinfo{font-size:1.15rem;font-weight:500;min-height:5.2em}.sinfo b{font-weight:800}
+.dots{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 10px}
+.dots i{width:13px;height:13px;border-radius:50%;background:var(--navy);opacity:.25;cursor:pointer;transition:.3s}
+.dots i.on{opacity:1;transform:scale(1.6);background:var(--coral)}
+.stage .ctl button{width:72px;height:72px;font-size:30px}
+.bal{z-index:1}@keyframes rise{to{transform:translateY(-130vh)}}.stage{transition:background-color .6s}#blob{transition:fill .6s}
+.rose{background:#FFD0E6}
+.night{background:var(--navy);color:#fff}.night h2{color:#fff}.night .btn{border-color:#fff}#panel .btns{justify-content:flex-start}
+.kick{display:inline-block;background:var(--sun);color:var(--navy);font-weight:800;border-radius:99px;padding:4px 16px;margin-bottom:14px;font-size:.9rem}
+.bubs{display:grid;gap:14px;margin:0 0 20px}
+.bub{background:var(--c);color:var(--navy);font-weight:700;border-radius:26px 26px 26px 6px;padding:16px 22px;transition:transform .25s}
+.bub:nth-child(2){border-radius:26px 26px 6px 26px;margin-left:34px}.bub:hover{transform:rotate(-1.5deg) scale(1.03)}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}.chips2 span{border:2.5px solid #fff;border-radius:99px;padding:4px 14px;font-weight:700;font-size:.9rem}
 /* partners */
 #plist{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
 #plist span{background:#fff;border:3px solid var(--navy);border-radius:99px;padding:8px 18px;font-weight:700;font-size:.95rem}
 footer{position:relative;z-index:2;background:var(--navy);color:#fff;padding:40px 6vw;text-align:center}
 footer a{color:var(--sun);font-weight:700}footer p{opacity:.7;margin-top:8px;font-size:.9rem}
 .join{align-items:end;padding-bottom:12vh}
-@media(max-width:760px){
+@media(max-width:760px){.btns{flex-wrap:nowrap;gap:8px}.btns>.btn:not(:only-child){flex:1 1 0;min-width:0;padding:12px 8px;font-size:13.5px;line-height:1.3;text-align:center;display:flex;align-items:center;justify-content:center}.stage{align-items:end;padding-bottom:9vh}.sname{min-height:2.2em}.stage .ctl button{width:60px;height:60px}
  :root{--bw:70vw}
  .hero,.copy{max-width:100%;width:100%}.hero{padding-bottom:30vw}
  .pad{padding:80px 6vw}.two{grid-template-columns:1fr}.facts{gap:8px}.fact span{font-size:.75rem}.faq .a span{padding-left:20px}.join{padding-bottom:10vh}
- .stage{align-items:end;padding-bottom:9vh}#cname{min-height:2.3em}
+ 
  #about,#parents{align-items:start;padding-top:110px}
 }
-@media(prefers-reduced-motion:reduce){.marq div,.tile i{animation:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.marq div,.tile i,#play .card i,.awn{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -112,25 +145,41 @@ footer a{color:var(--sun);font-weight:700}footer p{opacity:.7;margin-top:8px;fon
   <div class="copy R"><h2 data-t="about_h"></h2><p class="lead" data-t="about_p"></p>
   <div class="tiles"><div class="tile"><i>🛠️</i><p><b data-t="t1"></b><span data-t="d1"></span></p></div><div class="tile"><i>🤝</i><p><b data-t="t2"></b><span data-t="d2"></span></p></div><div class="tile"><i>🚀</i><p><b data-t="t3"></b><span data-t="d3"></span></p></div></div></div>
 </section>
-<section id="careers" data-pos="k">
-  <div class="stage"><div class="copy R">
-    <h2 data-t="careers_h"></h2>
-    <p class="count"><b id="cn">01</b> / 17</p>
-    <h3 id="cname"></h3>
-    <p class="inv"><b data-t="inv"></b> <span id="cpart"></span></p>
-    <div id="dots"></div><p class="hint" data-t="careers_p"></p>
-  </div></div>
-</section>
+<section id="careers" class="pad stage sun" data-pos="k" data-slider="careers"><div class="copy R">
+  <p class="count"><b class="n">01</b> / <span class="tot"></span></p>
+  <h2 class="shead" data-t="careers_h"></h2><h3 class="sname"></h3><p class="sinfo"></p>
+  <div class="ctl"><button data-d="-1" aria-label="Previous">←</button><button data-d="1" aria-label="Next">→</button></div>
+  <div class="dots"></div><p class="hint" data-t="careers_p"></p></div></section>
+<section id="play" class="pad stage skyl" data-pos="k" data-slider="play"><div class="copy R">
+  <p class="count"><b class="n">01</b> / <span class="tot"></span></p>
+  <h2 class="shead" data-t="play_h"></h2><h3 class="sname"></h3><p class="sinfo"></p>
+  <div class="ctl"><button data-d="-1" aria-label="Previous">←</button><button data-d="1" aria-label="Next">→</button></div>
+  <div class="dots"></div><p class="hint" data-t="play_p"></p></div></section>
+<section id="comp" class="pad stage rose" data-pos="k" data-slider="comp"><div class="copy R">
+  <p class="count"><b class="n">01</b> / <span class="tot"></span></p>
+  <h2 class="shead" data-t="comp_h"></h2><h3 class="sname"></h3><p class="sinfo"></p>
+  <div class="ctl"><button data-d="-1" aria-label="Previous">←</button><button data-d="1" aria-label="Next">→</button></div>
+  <div class="dots"></div><p class="hint" data-t="comp_p"></p></div></section>
 <section id="parents" class="pad cream" data-m="30" data-pos="p">
   <div class="copy"><h2 data-t="parents_h"></h2><p class="lead" data-t="parents_p"></p>
   <div class="facts"><div class="fact" style="--f:#FF5A4E;--t:#fff"><b>6–14</b><span data-t="f1"></span></div><div class="fact" style="--f:#2EB6FF;--t:#1B1F4B"><b data-n="1">1</b><span data-t="f2"></span></div><div class="fact" style="--f:#FFC21A;--t:#1B1F4B"><b data-n="17">17</b><span data-t="f3"></span></div></div>
   <div class="faqs"><div class="faq open"><button aria-expanded="true"><svg viewBox="0 0 42 42" width="40" height="40"><g stroke="#1B1F4B" stroke-width="2.5"><circle cx="15" cy="16" r="9" fill="#FF5A4E"/><circle cx="27" cy="16" r="9" fill="#FFC21A"/><circle cx="21" cy="27" r="9" fill="#2EB6FF"/></g></svg><span data-t="q1"></span></button><div class="a"><p><span data-t="a1"></span></p></div></div><div class="faq"><button aria-expanded="false"><svg viewBox="0 0 42 42" width="40" height="40"><circle cx="21" cy="21" r="16" fill="#1FC46B" stroke="#1B1F4B" stroke-width="2.5"/><path d="M21 10v11l7 5" fill="none" stroke="#1B1F4B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="q2"></span></button><div class="a"><p><span data-t="a2"></span></p></div></div><div class="faq"><button aria-expanded="false"><svg viewBox="0 0 42 42" width="40" height="40"><path d="M21 3C13 3 9 9 9 15c0 9 12 23 12 23s12-14 12-23C33 9 29 3 21 3Z" fill="#FF7EB6" stroke="#1B1F4B" stroke-width="2.5"/><circle cx="21" cy="15" r="5" fill="#fff" stroke="#1B1F4B" stroke-width="2.5"/></svg><span data-t="q3"></span></button><div class="a"><p><span data-t="a3"></span></p></div></div><div class="faq"><button aria-expanded="false"><svg viewBox="0 0 42 42" width="40" height="40"><path d="M4 10h34v7a4 4 0 0 0 0 8v7H4v-7a4 4 0 0 0 0-8Z" fill="#FFC21A" stroke="#1B1F4B" stroke-width="2.5" stroke-linejoin="round"/><path d="M27 13v16" stroke="#1B1F4B" stroke-width="2.5" stroke-dasharray="3 3"/></svg><span data-t="q4"></span></button><div class="a"><p><span data-t="a4"></span></p></div></div></div>
   <div class="btns"><a class="btn" data-form="waitlist" data-t="cta1"></a></div></div>
 </section>
+<section id="panel" class="pad night" data-m="55" data-e="🤖" data-pos="r">
+  <div class="copy"><p class="kick" data-t="pn_k"></p><h2 data-t="pn_h"></h2><p class="lead" data-t="pn_p"></p>
+  <div class="bubs"><div class="bub" style="--c:#FFC21A" data-t="pn_q1"></div><div class="bub" style="--c:#2EB6FF" data-t="pn_q2"></div><div class="bub" style="--c:#FF7EB6" data-t="pn_q3"></div></div>
+  <div class="chips2"><span data-t="pn_c1"></span><span data-t="pn_c2"></span></div>
+  <div class="btns"><a class="btn" data-form="waitlist" data-t="cta1"></a></div></div>
+</section>
 <section id="partners" class="pad grape" data-m="40" data-e="🤝" data-pos="t">
   <div class="center"><h2 data-t="partners_h"></h2><p class="lead" data-t="partners_p"></p><div id="plist"></div></div>
 </section>
 <div class="marq rev" aria-hidden="true"><div class="mq"></div></div>
+<section id="vendors" class="pad sun" data-m="45" data-e="🛍️" data-pos="r">
+  <div class="copy"><div class="stall"><svg class="awn" viewBox="0 0 800 56" preserveAspectRatio="none"><rect x="0" width="100" height="36" fill="#FF5A4E"/><ellipse cx="50" cy="36" rx="50" ry="18" fill="#FF5A4E"/><rect x="100" width="100" height="36" fill="#FFF8EA"/><ellipse cx="150" cy="36" rx="50" ry="18" fill="#FFF8EA"/><rect x="200" width="100" height="36" fill="#FF5A4E"/><ellipse cx="250" cy="36" rx="50" ry="18" fill="#FF5A4E"/><rect x="300" width="100" height="36" fill="#FFF8EA"/><ellipse cx="350" cy="36" rx="50" ry="18" fill="#FFF8EA"/><rect x="400" width="100" height="36" fill="#FF5A4E"/><ellipse cx="450" cy="36" rx="50" ry="18" fill="#FF5A4E"/><rect x="500" width="100" height="36" fill="#FFF8EA"/><ellipse cx="550" cy="36" rx="50" ry="18" fill="#FFF8EA"/><rect x="600" width="100" height="36" fill="#FF5A4E"/><ellipse cx="650" cy="36" rx="50" ry="18" fill="#FF5A4E"/><rect x="700" width="100" height="36" fill="#FFF8EA"/><ellipse cx="750" cy="36" rx="50" ry="18" fill="#FFF8EA"/></svg><div class="sb"><h2 data-t="vend_h"></h2><p class="lead" data-t="vend_p"></p><div class="chips" id="vchips"></div>
+  <div class="btns"><a class="btn" data-form="vendor" data-t="vend_c1"></a><a class="btn ghost" id="vmail" data-t="vend_c2"></a></div></div></div></div>
+</section>
 <section id="join" class="pad coral join" data-m="50" data-e="🎉" data-pos="c">
   <div class="center"><h2 data-t="join_h"></h2><p class="lead" data-t="join_p"></p>
   <div class="btns" style="justify-content:center"><a class="btn navy" data-form="waitlist" data-t="cta1"></a><a class="btn ghost light" data-form="partner" data-t="cta2"></a></div></div>
@@ -141,7 +190,7 @@ footer a{color:var(--sun);font-weight:700}footer p{opacity:.7;margin-top:8px;fon
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 // ===== Edit these =====
-const FORMS={waitlist:'#',partner:'#'}; // paste your two Google Form links here
+const FORMS={waitlist:'#',partner:'#',vendor:'#'}; // paste your two Google Form links here
 const EMAIL='amanu1101@gmail.com';       // placeholder email
 // ======================
 const C=[
@@ -162,35 +211,67 @@ const C=[
 ['Fashion Designer','የፋሽን ዲዛይነር','👗','Ethiopian textile, apparel & kids\' clothing brands'],
 ['Athlete','አትሌት','🏅','Ethiopian Athletics Federation, running clubs, sports academies, Saint George'],
 ['Event Organizer','የዝግጅት አዘጋጅ','🎪','Event & creative agencies (e.g., CRAFT Addis network)']];
+const G=[['Bouncy house','ዝላይ ቤት','🏰','b'],['Giant balloons','ግዙፍ ፊኛዎች','🎈','b'],['Skipping rope','ገመድ ዝላይ','🪢','t'],['Gebeta','ገበጣ','🟤','t'],['Tug of war','ገመድ ጉተታ','💪','t'],['Hide and seek','ድብብቆሽ','🙈','t'],['Mini football','ሚኒ እግር ኳስ','⚽','s'],['Relay race','የዱላ ቅብብል','🏃','s'],['Obstacle course','መሰናክል ማለፍ','🧗','s']],TG={b:'#FF7EB6',t:'#FFC21A',s:'#1FC46B'};
+const CP=[['Spelling bee','የፊደል አጻጻፍ ውድድር (ስፔሊንግ ቢ)','🐝','Can you spell it? Step on stage and show off your words.','ቃላትን በትክክል መጻፍ ይችላሉ? መድረክ ላይ ወጥተው ችሎታዎን ያሳዩ።'],
+['Quiz','የጥያቄ ውድድር','🧠','Quick questions, big ideas. Test what you know.','ፈጣን ጥያቄዎች፣ ትልልቅ ሐሳቦች። የሚያውቁትን ይፈትሹ።'],
+['Art and drawing contest','የስዕል ውድድር','🖍️','Pick up the colors and show us your world.','ቀለም ይያዙ፤ ዓለምዎን ይሳሉልን።'],
+['Talent show','የተሰጥኦ ውድድር','🎤','Sing, dance or play music. The stage is yours.','ዘምሩ፣ ዳንሱ ወይም ይጫወቱ። መድረኩ የእርስዎ ነው።']];
+const V=[['Snacks','መክሰስ'],['Drinks','መጠጦች'],['Sweets','ጣፋጮች'],['Toys','መጫወቻዎች'],['Kids\' products','የልጆች ምርቶች'],['Crafts','የእጅ ሥራዎች'],['& more','እና ሌሎችም']];
 const T={en:{hero_sub:'The day kids try real careers, by playing them.',date:'Saturday, January 30, 2027 (tentative)',venue:'Venue and time: coming soon',cta1:'Join the waitlist',cta2:'Become a partner',
 about_h:'A playground of careers',about_p:'Kids aged 6–14 try real jobs at booths run by real Ethiopian companies.',t1:'Try it',d1:'Fly, cook, build and paint at real booths.',t2:'Meet the pros',d2:'Talk to people who do these jobs every day.',t3:'Dream big',d3:'Find out who you could become.',
-careers_h:'17 careers to try',careers_p:'Keep scrolling. Watch the shape change with every career.',inv:'Invited:',parents_h:'For parents',parents_p:'Quick answers before the big day.',f1:'ages',f2:'day, Jan 30',f3:'careers to try',q1:'Is it right for my child?',a1:'Yes. It is open to every child aged 6–14, whatever their gender, background or ability.',q2:'What will they do?',a2:'Short, hands-on activities at every booth, from flying and cooking to painting and coding.',q3:'When and where?',a3:'Saturday, January 30, 2027 (tentative), in Addis Ababa. Venue and time are coming soon.',q4:'How do we get a place?',a4:'There is no ticketing yet. Join the waitlist and we will contact you first.',
+careers_h:'17 careers to try',careers_p:'Swipe or use the arrows. Or just keep scrolling down.',play_h:'The playground',play_p:'Giant balloons, a bouncy house and games for every kid. Take a break between careers.',tg_b:'Bouncy fun',comp_h:'Competitions',comp_p:'Step on stage and show what you can do. Swipe through the contests.',tg_c:'Competition',soon:'Rules, age groups and prizes coming soon.',pn_k:'Panel discussion',pn_h:'Will AI change the jobs our kids dream of?',pn_p:'A panel for parents and guardians on how artificial intelligence will shape the future of jobs, and how to prepare children for it.',pn_q1:'Which jobs will AI change, and which new ones will it create?',pn_q2:'Which skills will matter most for our children?',pn_q3:'What can parents do at home, starting today?',pn_c1:'For parents & guardians',pn_c2:'Speakers announced soon',tg_t:'Traditional & classic',tg_s:'Sports',vend_h:'Sell to our little visitors',vend_p:'We need booths selling snacks, drinks and other products that kids and families love. Got a product? Come be part of Lala Fest.',vend_c1:'Become a vendor',vend_c2:'Email us',inv:'Invited:',parents_h:'For parents',parents_p:'Quick answers before the big day.',f1:'ages',f2:'day, Jan 30',f3:'careers to try',q1:'Is it right for my child?',a1:'Yes. It is open to every child aged 6–14, whatever their gender, background or ability.',q2:'What will they do?',a2:'Short, hands-on activities at every booth, from flying and cooking to painting and coding.',q3:'When and where?',a3:'Saturday, January 30, 2027 (tentative), in Addis Ababa. Venue and time are coming soon.',q4:'How do we get a place?',a4:'There is no ticketing yet. Join the waitlist and we will contact you first.',
 p1:'Open to every child, whatever their age, gender, background or ability.',p2:'Short, hands-on activities at every booth.',p3:'One day, one venue in Addis Ababa. Details coming soon.',p4:'No ticketing yet. Join the waitlist and we will contact you.',
 partners_h:'Invited partners',partners_p:'Companies we have invited to run booths. Not all are confirmed yet.',join_h:'Be part of Lala Fest',join_p:'Parents: hear first. Businesses: show kids what you do.',contact:'Contact:',more:'+ many more soon'},
 am:{hero_sub:'ልጆች እውነተኛ ሙያዎችን በጨዋታ የሚሞክሩበት ቀን።',date:'ቅዳሜ፣ ጥር 22፣ 2019 ዓ.ም. (ጊዜያዊ)',venue:'ቦታ እና ሰዓት፦ በቅርቡ ይገለጻል',cta1:'ተጠባባቂ ዝርዝር ይቀላቀሉ',cta2:'አጋር ይሁኑ',
 about_h:'የሙያ መጫወቻ ሜዳ',about_p:'ከ6 እስከ 14 ዓመት ያሉ ልጆች በእውነተኛ የኢትዮጵያ ድርጅቶች ዳስ ውስጥ ሙያዎችን ይሞክራሉ።',t1:'ይሞክሩ',d1:'በእውነተኛ ዳስ ይብረሩ፣ ያብስሉ፣ ይገንቡ፣ ይሳሉ።',t2:'ባለሙያዎችን ያግኙ',d2:'ሥራውን በየቀኑ የሚሠሩ ሰዎችን ይተዋወቁ።',t3:'ትልቅ ያልሙ',d3:'ወደፊት ማን መሆን እንደሚችሉ ይወቁ።',
-careers_h:'17 ሙያዎች የሚሞከሩበት',careers_p:'ወደ ታች ይሸብልሉ። በእያንዳንዱ ሙያ ቅርጹ ሲቀየር ይመልከቱ።',inv:'የተጋበዙ፦',parents_h:'ለወላጆች',parents_p:'ከዝግጅቱ ቀን በፊት አጫጭር መልሶች።',f1:'ዕድሜ',f2:'ቀን፣ ጥር 22',f3:'የሚሞከሩ ሙያዎች',q1:'ለልጄ ይሆናል?',a1:'አዎ። ከ6 እስከ 14 ዓመት ላሉ ሁሉም ልጆች፣ ፆታ፣ አስተዳደግ ወይም አቅም ሳይለይ ክፍት ነው።',q2:'ምን ያደርጋሉ?',a2:'በእያንዳንዱ ዳስ አጫጭር፣ በእጅ የሚሠሩ ተግባራት፤ ከመብረር እስከ ማብሰል፣ ከመሳል እስከ ኮዲንግ።',q3:'መቼ እና የት?',a3:'ቅዳሜ፣ ጥር 22፣ 2019 ዓ.ም. (ጊዜያዊ)፣ አዲስ አበባ። ቦታ እና ሰዓት በቅርቡ ይገለጻል።',q4:'እንዴት ቦታ እናገኛለን?',a4:'ትኬት ገና አልተጀመረም። ተጠባባቂ ዝርዝሩን ይቀላቀሉ፤ መጀመሪያ እናነጋግርዎታለን።',
+careers_h:'17 ሙያዎች የሚሞከሩበት',careers_p:'ያንሸራትቱ ወይም ቀስቶቹን ይጠቀሙ። ወይም ወደ ታች ይቀጥሉ።',play_h:'የመጫወቻ ሜዳ',play_p:'ግዙፍ ፊኛዎች፣ ዝላይ ቤት እና ለሁሉም ልጆች ጨዋታዎች። በሙያዎች መካከል ዕረፍት ያድርጉ።',tg_b:'ዝላይ እና ፊኛ',comp_h:'ውድድሮች',comp_p:'መድረኩ ላይ ወጥተው ችሎታዎን ያሳዩ። ውድድሮቹን ያንሸራትቱ።',tg_c:'ውድድር',soon:'ደንቦች፣ የዕድሜ ቡድኖች እና ሽልማቶች በቅርቡ ይገለጻሉ።',pn_k:'የፓናል ውይይት',pn_h:'AI ልጆቻችን የሚያልሟቸውን ሥራዎች ይቀይራል?',pn_p:'ሰው ሰራሽ አስተውሎት የወደፊቱን የሥራ ዓለም እንዴት እንደሚቀርጽ እና ልጆችን እንዴት ማዘጋጀት እንደሚቻል ለወላጆች እና ለአሳዳጊዎች የሚቀርብ የፓናል ውይይት።',pn_q1:'ሰው ሰራሽ አስተውሎት የትኞቹን ሥራዎች ይቀይራል፤ የትኞቹንስ አዳዲስ ይፈጥራል?',pn_q2:'ለልጆቻችን የትኞቹ ክህሎቶች በጣም አስፈላጊ ይሆናሉ?',pn_q3:'ወላጆች ከዛሬ ጀምሮ በቤት ውስጥ ምን ማድረግ ይችላሉ?',pn_c1:'ለወላጆች እና ለአሳዳጊዎች',pn_c2:'ተናጋሪዎች በቅርቡ ይገለጻሉ',tg_t:'ባህላዊ እና ክላሲክ',tg_s:'ስፖርት',vend_h:'ለትናንሽ እንግዶቻችን ይሽጡ',vend_p:'ልጆች እና ቤተሰቦች የሚወዷቸውን መክሰስ፣ መጠጦች እና ሌሎች ምርቶች የሚሸጡ ዳሶች ያስፈልጉናል። ምርት አለዎት? የላላ ፌስት አካል ይሁኑ።',vend_c1:'ሻጭ ይሁኑ',vend_c2:'ኢሜይል ያድርጉልን',inv:'የተጋበዙ፦',parents_h:'ለወላጆች',parents_p:'ከዝግጅቱ ቀን በፊት አጫጭር መልሶች።',f1:'ዕድሜ',f2:'ቀን፣ ጥር 22',f3:'የሚሞከሩ ሙያዎች',q1:'ለልጄ ይሆናል?',a1:'አዎ። ከ6 እስከ 14 ዓመት ላሉ ሁሉም ልጆች፣ ፆታ፣ አስተዳደግ ወይም አቅም ሳይለይ ክፍት ነው።',q2:'ምን ያደርጋሉ?',a2:'በእያንዳንዱ ዳስ አጫጭር፣ በእጅ የሚሠሩ ተግባራት፤ ከመብረር እስከ ማብሰል፣ ከመሳል እስከ ኮዲንግ።',q3:'መቼ እና የት?',a3:'ቅዳሜ፣ ጥር 22፣ 2019 ዓ.ም. (ጊዜያዊ)፣ አዲስ አበባ። ቦታ እና ሰዓት በቅርቡ ይገለጻል።',q4:'እንዴት ቦታ እናገኛለን?',a4:'ትኬት ገና አልተጀመረም። ተጠባባቂ ዝርዝሩን ይቀላቀሉ፤ መጀመሪያ እናነጋግርዎታለን።',
 p1:'ዕድሜ፣ ፆታ፣ አስተዳደግ ወይም አቅም ሳይለይ ለሁሉም ልጆች ክፍት ነው።',p2:'በእያንዳንዱ ዳስ አጫጭር፣ በእጅ የሚሠሩ ተግባራት።',p3:'አንድ ቀን፣ አዲስ አበባ ውስጥ አንድ ቦታ። ዝርዝሩ በቅርቡ ይገለጻል።',p4:'ትኬት ገና አልተጀመረም። ተጠባባቂ ዝርዝሩን ይቀላቀሉ፤ እናነጋግርዎታለን።',
 partners_h:'የተጋበዙ አጋሮች',partners_p:'ዳስ እንዲያቋቁሙ የጋበዝናቸው ድርጅቶች። ሁሉም ገና አልተረጋገጡም።',join_h:'የላላ ፌስት አካል ይሁኑ',join_p:'ወላጆች፦ መጀመሪያ ይወቁ። ድርጅቶች፦ ሥራዎን ለልጆች ያሳዩ።',contact:'ያግኙን፦',more:'+ ብዙ ሌሎችም በቅርቡ'}};
-let L='en',cur=-1;const $=s=>document.querySelector(s),A=!!window.gsap,R=matchMedia('(prefers-reduced-motion: reduce)').matches,M=matchMedia('(max-width:760px)');
+let L='en',cur=-1;const $=s=>document.querySelector(s),A=!!(window.gsap&&window.ScrollTrigger),R=matchMedia('(prefers-reduced-motion: reduce)').matches,M=matchMedia('(max-width:760px)');
 const COL=['#FFC21A','#FF5A4E','#2EB6FF','#1FC46B','#7B4DFF','#FF8A3D','#FF7EB6'],TINT=['#FFE08A','#FFB3AD','#A8E0FF','#A5EBC4','#CDBBFF','#FFC9A3','#FFC2DC'];
 // morphing blob: radius = 1 + 6 harmonics, every stop has its own mix
 const K='abcdef',S={a:.03,b:0,c:0,d:0,e:0,f:0},path=$('#blob');
 const shape=i=>Object.fromEntries([...K].map((k,j)=>[k,i<2?(j?0:.03):.085*Math.sin(i*1.9+j*2.3)]));
 const draw=()=>{let p='';for(let n=0;n<90;n++){const a=n/90*6.2832;let r=1;[...K].forEach((k,j)=>r+=S[k]*Math.cos((j+2)*a+j));p+=(n?'L':'M')+(100+72*r*Math.cos(a)).toFixed(1)+' '+(100+72*r*Math.sin(a)).toFixed(1)}path.setAttribute('d',p+'Z')};
-function morph(i,e){$('#face').style.opacity=e?0:1;const em=$('#em');em.textContent=e||'';if(!A)return;
+function tweenS(to,ms){const f0={...S},t0=performance.now();cancelAnimationFrame(tweenS.r);const f=n=>{const k=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-k,3);for(const q in to)S[q]=f0[q]+(to[q]-f0[q])*e;draw();if(k<1)tweenS.r=requestAnimationFrame(f)};f(t0)}
+function morph(i,e){$('#face').style.opacity=e?0:1;const em=$('#em');em.textContent=e||'';if(!A){tweenS(shape(i),R?1:900);path.style.fill=COL[i%7];if(!R&&e)em.animate([{transform:'scale(.3) rotate(-25deg)'},{transform:'scale(1)'}],{duration:600,easing:'cubic-bezier(.3,1.6,.5,1)'});return}
  gsap.to(S,{...shape(i),duration:R?0:1.2,ease:'elastic.out(1,.55)',onUpdate:draw});
  gsap.to(path,{attr:{fill:COL[i%7]},duration:R?0:.6});
  if(!R&&e)gsap.fromTo(em,{scale:.3,rotation:-25},{scale:1,rotation:0,duration:.8,ease:'back.out(2.2)'})}
 // the blob travels: it sits opposite the text of each section
-const POS={r:[26,0,1],p:[26,0,1],l:[-26,0,1],k:[-26,0,1],t:[38,-36,.45],c:[0,-30,.8]},POSM={r:[28,36,.38],p:[33,-40,.3],l:[33,-40,.3],k:[0,-20,.62],t:[0,0,0],c:[0,-24,.7]};
-function place(p){if(!A)return;const [x,y,s]=(M.matches?POSM:POS)[p];
+const POS={r:[26,0,1],p:[26,0,1],l:[-26,0,1],k:[-24,0,1.15],t:[38,-36,.45],c:[0,-30,.8]},POSM={r:[28,36,.38],p:[33,-40,.3],l:[33,-40,.3],k:[0,-24,.75],t:[0,0,0],c:[0,-24,.7]};
+function place(p){const [x,y,s]=(M.matches?POSM:POS)[p];if(!A){const w=$('#blobwrap');w.style.transition=R?'none':'transform .9s cubic-bezier(.65,0,.35,1)';w.style.transform=`translate(-50%,-50%) translate(${x}vw,${y}vh) scale(${s})`;return}
  gsap.to('#blobwrap',{x:x+'vw',y:y+'vh',scale:s,duration:R?0:1.1,ease:'power3.inOut',overwrite:'auto'})}
-function show(i){if(i===cur)return;cur=i;const c=C[i],set=()=>{$('#cname').textContent=c[L=='en'?0:1];$('#cpart').textContent=c[3];$('#cn').textContent=String(i+1).padStart(2,'0')};
- document.querySelectorAll('#dots i').forEach((d,j)=>d.classList.toggle('on',j==i));
- if(!A)return set();morph(i+2,c[2]);gsap.to('#careers',{backgroundColor:TINT[i%7],duration:.6});
- gsap.timeline().to('#cname,#cpart',{y:-24,opacity:0,duration:R?0:.18}).add(set)
-  .fromTo('#cname,#cpart',{y:40,opacity:0,rotation:-3},{y:0,opacity:1,rotation:0,duration:R?0:.55,ease:'back.out(2)',stagger:.07})}
+const SL={careers:{n:C,base:2,tint:TINT,i:0,info:c=>`<b>${T[L].inv}</b> ${c[3]}`},
+ play:{n:G,base:20,tint:['#A8E0FF','#FFD0E6','#FFE9A0','#B8F0D2','#D9CCFF'],i:0,info:c=>`<span class="tag" style="--c:${TG[c[3]]}">${T[L]['tg_'+c[3]]}</span>`},
+ comp:{n:CP,base:70,tint:['#FFD0E6','#CDBBFF','#FFE08A','#A5EBC4'],i:0,info:c=>`<span class="tag" style="--c:#B9A2FF">${T[L].tg_c}</span> ${c[L=='en'?3:4]}<br><small style="display:block;margin-top:8px;opacity:.75">${T[L].soon}</small>`}};
+const inView=el=>{const r=el.getBoundingClientRect();return r.top<innerHeight*.7&&r.bottom>innerHeight*.3};
+function slide(k,i,dir,force){const o=SL[k],sec=$('#'+k),n=o.n.length;i=(i+n)%n;const c=o.n[i],q=x=>sec.querySelector(x);
+ const set=()=>{q('.sname').textContent=c[L=='en'?0:1];q('.sinfo').innerHTML=o.info(c);q('.n').textContent=String(i+1).padStart(2,'0');q('.tot').textContent=n};
+ o.i=i;sec.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j==i));
+ if(force||inView(sec))morph(o.base+i,c[2]);
+ if(A)gsap.to(sec,{backgroundColor:o.tint[i%o.tint.length],duration:.6});else sec.style.backgroundColor=o.tint[i%o.tint.length];
+ if(!dir||R||!A){set();return}
+ const t=sec.querySelectorAll('.sname,.sinfo');
+ gsap.timeline().to(t,{x:-60*dir,opacity:0,duration:.18}).add(set).fromTo(t,{x:60*dir,opacity:0},{x:0,opacity:1,duration:.5,ease:'back.out(2)',stagger:.07})}
+function slideAll(){$('#vchips').innerHTML=V.map((v,i)=>`<span style="--c:${COL[i%7]}">${v[L=='en'?0:1]}</span>`).join('');
+ for(const k in SL){$('#'+k+' .dots').innerHTML=SL[k].n.map(()=>'<i></i>').join('');slide(k,SL[k].i,0,false)}}
+document.addEventListener('click',e=>{const b=e.target.closest('.stage .ctl button'),d=e.target.closest('.stage .dots i');
+ if(b){const k=b.closest('.stage').id,x=+b.dataset.d;slide(k,SL[k].i+x,x,true)}
+ if(d){const k=d.closest('.stage').id,j=[...d.parentNode.children].indexOf(d);slide(k,j,j>SL[k].i?1:-1,true)}});
+document.addEventListener('keydown',e=>{if(e.key!='ArrowLeft'&&e.key!='ArrowRight')return;for(const k in SL)if(inView($('#'+k))){const x=e.key=='ArrowRight'?1:-1;slide(k,SL[k].i+x,x,true);break}});
+let sx=0,sy=0;document.querySelectorAll('.stage').forEach(st=>{st.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+ st.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){const x=dx<0?1:-1;slide(st.id,SL[st.id].i+x,x,true)}})});
+// scroll entrances: content is only hidden once JS is ready, and always revealed by IntersectionObserver
+function reveal(sel,from,to,trig){const els=document.querySelectorAll(sel),t=document.querySelector(trig);if(!els.length||!t)return;
+ if(!('IntersectionObserver' in window))return;gsap.set(els,from);
+ const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();gsap.to(els,{...to,onComplete:()=>gsap.set(els,{clearProps:'transform'})})}},{threshold:.12});io.observe(t)}
+function burst(x,y){if(R||!A)return;for(let i=0;i<22;i++){const e=document.createElement('span'),z=8+Math.random()*10;e.className='pop';Object.assign(e.style,{width:z+'px',height:z+'px',background:COL[i%7],left:x+'px',top:y+'px'});document.body.append(e);
+ gsap.to(e,{x:'random(-160,160)',y:'random(-200,60)',rotation:'random(-360,360)',opacity:0,duration:1.1,ease:'power2.out',onComplete:()=>e.remove()})}}
+function balloon(i){const p=$('#play'),b=document.createElement('div'),w=46+Math.random()*30;b.className='bal';
+ Object.assign(b.style,{left:(4+Math.random()*90)+'%',background:COL[i%7],width:w+'px',height:w*1.25+'px'});p.append(b);
+ const h=p.offsetHeight+260,tw=gsap.to(b,{y:-h,duration:'random(11,20)',ease:'none',delay:Math.random()*8,repeat:-1}),sw=gsap.to(b,{x:'random(-40,40)',duration:'random(2,4)',repeat:-1,yoyo:true,ease:'sine.inOut'});
+ b.onclick=e=>{burst(e.clientX,e.clientY);tw.kill();sw.kill();gsap.to(b,{scale:0,duration:.15,onComplete:()=>{b.remove();setTimeout(()=>balloon(i),1200)}})}}
 function render(){document.documentElement.lang=L;cur=-1;
  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=T[L][n.dataset.t]);
  const names=C.map(c=>c[2]+' '+c[L=='en'?0:1]).map(t=>`<span>${t}</span>`).join('');document.querySelectorAll('.mq').forEach(m=>m.innerHTML=names+names);
@@ -198,18 +279,19 @@ function render(){document.documentElement.lang=L;cur=-1;
  $('#plist').innerHTML=P.map(p=>`<span>${p}</span>`).join('');
  document.querySelectorAll('[data-form]').forEach(a=>{a.href=FORMS[a.dataset.form];if(FORMS[a.dataset.form]!='#'){a.target='_blank';a.rel='noopener'}});
  $('#mail').textContent=EMAIL;$('#mail').href='mailto:'+EMAIL;
- $('#dots').innerHTML=C.map(()=>'<i></i>').join('');show(0);wire()}
-function wire(){if(!A)return;ScrollTrigger.getAll().forEach(t=>t.kill());
+ $('#vmail').href='mailto:'+EMAIL+'?subject=Vendor%20booth%20at%20Lala%20Fest';slideAll();wire()}
+function wire(){if(!A)return;ScrollTrigger.getAll().forEach(t=>t.kill());gsap.set('#about .tile,#parents .fact,#parents .faq,#join h2,#join .lead,#join .btns,.stall,#panel .bub',{clearProps:'all'});
  document.querySelectorAll('[data-pos]').forEach(el=>ScrollTrigger.create({trigger:el,start:'top 55%',end:'bottom 55%',
-  onToggle:s=>{if(!s.isActive)return;place(el.dataset.pos);if(el.dataset.m!=null)morph(+el.dataset.m,el.dataset.e||'');else show(Math.max(cur,0))}}));
- ScrollTrigger.create({trigger:'#careers',start:'top top',end:'bottom bottom',onUpdate:s=>show(Math.min(16,Math.floor(s.progress*17)))});
- if(!R){gsap.from('#about .tile',{x:80,rotation:6,opacity:0,duration:.8,stagger:.12,ease:'back.out(1.8)',scrollTrigger:{trigger:'#about',start:'top 60%'}});
- gsap.from('#parents .fact',{y:60,scale:.6,rotation:'random(-12,12)',opacity:0,duration:.8,stagger:.12,ease:'back.out(2)',scrollTrigger:{trigger:'#parents',start:'top 60%'}});
- gsap.from('#parents .faq',{x:-60,opacity:0,duration:.7,stagger:.1,delay:.3,ease:'power3.out',scrollTrigger:{trigger:'#parents',start:'top 60%'}});
- document.querySelectorAll('.fact b[data-n]').forEach(b=>{const o={v:0},n=+b.dataset.n;gsap.to(o,{v:n,duration:1.4,ease:'power2.out',onUpdate:()=>b.textContent=Math.round(o.v),scrollTrigger:{trigger:'#parents',start:'top 60%'}})});
- gsap.from('#plist span',{scale:0,rotation:'random(-30,30)',opacity:0,duration:.6,stagger:.04,ease:'back.out(2)',scrollTrigger:{trigger:'#plist',start:'top 85%'}});
- gsap.to('#plist span',{y:'random(-8,8)',duration:'random(2,4)',repeat:-1,yoyo:true,ease:'sine.inOut'});
- gsap.from('#join h2,#join .lead,#join .btns',{y:50,opacity:0,duration:.7,stagger:.12,ease:'back.out(1.6)',scrollTrigger:{trigger:'#join',start:'top 50%'}})}}
+  onToggle:s=>{if(!s.isActive)return;place(el.dataset.pos);if(el.dataset.m!=null)morph(+el.dataset.m,el.dataset.e||'');else if(el.dataset.slider)slide(el.dataset.slider,SL[el.dataset.slider].i,0,true)}}));
+ if(!R){
+ reveal('#about .tile',{x:80,rotation:6,opacity:0},{x:0,rotation:0,opacity:1,duration:.8,stagger:.12,ease:'back.out(1.8)'},'#about');
+ reveal('#parents .fact',{y:60,scale:.6,opacity:0},{y:0,scale:1,opacity:1,duration:.8,stagger:.12,ease:'back.out(2)'},'#parents');
+ reveal('#parents .faq',{x:-60,opacity:0},{x:0,opacity:1,duration:.7,stagger:.1,delay:.3,ease:'power3.out'},'#parents');
+ reveal('#panel .bub',{scale:.6,x:-50,opacity:0},{scale:1,x:0,opacity:1,duration:.7,stagger:.15,ease:'back.out(1.8)'},'#panel');
+ reveal('#plist span',{scale:0,opacity:0},{scale:1,opacity:1,duration:.6,stagger:.04,ease:'back.out(2)'},'#plist');
+ reveal('#vendors .stall',{y:90,rotation:-3,opacity:0},{y:0,rotation:0,opacity:1,duration:.9,ease:'back.out(1.5)'},'#vendors');
+ reveal('#vchips span',{scale:0,opacity:0},{scale:1,opacity:1,duration:.5,stagger:.06,delay:.4,ease:'back.out(2.4)'},'#vendors');
+ reveal('#join h2,#join .lead,#join .btns',{y:50,opacity:0},{y:0,opacity:1,duration:.7,stagger:.12,ease:'back.out(1.6)'},'#join')}}
 document.addEventListener('click',e=>{const b=e.target.closest('.faq button');if(!b)return;const f=b.parentElement,o=!f.classList.contains('open');document.querySelectorAll('.faq').forEach(x=>{x.classList.remove('open');x.firstChild.setAttribute('aria-expanded','false')});if(o){f.classList.add('open');b.setAttribute('aria-expanded','true')}});
 $('#lang').onclick=()=>{L=L=='en'?'am':'en';render()};
 if(A){gsap.registerPlugin(ScrollTrigger);gsap.set('#blobwrap',{xPercent:0});
@@ -224,7 +306,11 @@ if(A){gsap.registerPlugin(ScrollTrigger);gsap.set('#blobwrap',{xPercent:0});
  gsap.from('.hero h1 span',{y:-260,rotation:'random(-40,40)',opacity:0,duration:1.1,stagger:.15,ease:'bounce.out'});
  gsap.from('.hero .pill,.hero .sub,.hero .date,.hero .venue,.hero .btns',{y:30,opacity:0,duration:.7,stagger:.12,delay:.7,ease:'back.out(1.6)'})}
  place('r')}
+function activate(el){place(el.dataset.pos);if(el.dataset.m!=null)morph(+el.dataset.m,el.dataset.e||'');else if(el.dataset.slider)slide(el.dataset.slider,SL[el.dataset.slider].i,0,true)}
+function spy(){const y=innerHeight*.55;let hit=null;document.querySelectorAll('[data-pos]').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<=y&&r.bottom>=y)hit=el});if(hit&&hit!==spy.cur){spy.cur=hit;activate(hit)}}
+function balloonCss(i){const b=document.createElement('div'),w=46+Math.random()*30;b.className='bal';Object.assign(b.style,{left:(4+Math.random()*90)+'%',background:COL[i%7],width:w+'px',height:w*1.25+'px',animation:`rise ${12+Math.random()*9}s linear ${Math.random()*8}s infinite`});b.onclick=()=>{b.remove();setTimeout(()=>balloonCss(i),1200)};$('#play').append(b)}
 render();draw();
+if(!A){place('r');let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;spy()})},{passive:true});spy();if(!R)for(let i=0;i<9;i++)balloonCss(i)}if(A&&!R)for(let i=0;i<9;i++)balloon(i);
 </script>
 </body>
 </html>
