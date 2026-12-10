@@ -29,6 +29,8 @@ html[lang=am] body{font-family:'Noto Sans Ethiopic',Poppins,sans-serif;line-heig
 main{position:relative;z-index:2}
 #lang{position:fixed;top:14px;left:14px;z-index:20;border:3px solid var(--navy);background:var(--cream);color:var(--navy);font:700 14px Poppins,sans-serif;padding:8px 16px;border-radius:99px;cursor:pointer}
 #blobwrap{position:fixed;z-index:5;left:50%;top:50svh;top:50vh;top:50svh;width:var(--bw);aspect-ratio:1;margin:calc(var(--bw)/-2) 0 0 calc(var(--bw)/-2);transform:none;will-change:transform;pointer-events:none}
+#blobwrap.mst{position:absolute;--bw:100px;left:50%;top:40px;margin:0 0 0 -50px;z-index:3;animation:mIn .8s cubic-bezier(.2,.8,.3,1) both,mFl 3.2s ease-in-out .8s infinite alternate}@keyframes mIn{from{opacity:0;transform:translateX(70vw)}to{opacity:1;transform:none}}@keyframes mFl{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-10px) rotate(3deg)}}
+.stage,#about,#vendors,#join{position:relative}#comp #blobwrap.mst{top:150px}#join #blobwrap.mst{top:200px}
 #blobwrap svg{width:100%;height:100%;overflow:visible}
 #em{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--bw)*.42);line-height:1}
 #confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}#confetti span,.pop{position:fixed;border-radius:30%;pointer-events:none}
@@ -306,6 +308,15 @@ function morph(i,e){$('#face').style.opacity=e?0:1;const em=$('#em');em.textCont
  if(!R&&e)gsap.fromTo(em,{scale:.3,rotation:-25},{scale:1,rotation:0,duration:.8,ease:'back.out(2.2)'})}
 // the blob travels: it sits opposite the text of each section
 const POS={h:[0,0,0],q:[26,0,1],r:[26,0,1],p:[26,0,1],l:[-26,0,1],k:[-24,0,1.15],t:[38,-36,.45],c:[0,-30,.8]},POSM={h:[0,0,0],q:[0,36,.4],r:[0,-38,.36],p:[0,-38,.36],l:[0,-38,.36],k:[0,-24,.75],t:[0,0,0],c:[0,-24,.7]};
+const BW0=$('#blobwrap').parentNode;
+function mob(el){const w=$('#blobwrap'),id=el.id;
+ if(id==='hero'){if(w.parentNode!==BW0)BW0.appendChild(w);w.classList.remove('mst');w.style.opacity='';w.style.transform='';if(A){gsap.killTweensOf(w);gsap.set(w,{clearProps:'transform'})}return false}
+ if(['about','comp','vendors','join'].includes(id)){
+  if(A){gsap.killTweensOf(w);gsap.set(w,{clearProps:'transform'})}
+  w.style.transition='none';w.style.transform='none';
+  if(w.parentNode!==el){el.appendChild(w)}
+  w.classList.remove('mst');void w.offsetWidth;w.classList.add('mst');w.style.opacity='';return true}
+ w.classList.remove('mst');w.style.opacity='0';return true}
 function place(p){const [x,y,s]=(M.matches?POSM:POS)[p];if(!A){const w=$('#blobwrap');w.style.transition=R?'none':'transform .9s cubic-bezier(.65,0,.35,1)';w.style.transform=`translate(${x}vw,${y}vh) scale(${s})`;return}
  gsap.to('#blobwrap',{x:x+'vw',y:y+'vh',scale:s,duration:R?0:1.1,ease:'power3.inOut',overwrite:'auto'})}
 const SL={careers:{n:C,base:2,tint:TINT,i:0,info:c=>`<b>${T[L].inv}</b> ${c[3]}`},
@@ -526,7 +537,7 @@ function render(){document.documentElement.lang=L;cur=-1;
  $('#vmail').href='mailto:'+EMAIL+'?subject=Vendor%20booth%20at%20Lala%20Fest';slideAll();wire()}
 function wire(){if(!A)return;ScrollTrigger.getAll().forEach(t=>t.kill());gsap.set('#about .tile,#parents .fact,#parents .faq,#join h2,#join .lead,#join .btns,.stall,#panel .bub',{clearProps:'all'});
  document.querySelectorAll('[data-pos]').forEach(el=>ScrollTrigger.create({trigger:el,start:'top 55%',end:'bottom 55%',
-  onToggle:s=>{if(!s.isActive)return;if(el.id!='careers')pilot(false);place(el.dataset.pos);if(el.dataset.m!=null)morph(+el.dataset.m,el.dataset.e||'');else if(el.dataset.slider)slide(el.dataset.slider,SL[el.dataset.slider].i,0,true)}}));
+  onToggle:s=>{if(!s.isActive)return;if(el.id!='careers')pilot(false);if(!(M.matches&&mob(el)))place(el.dataset.pos);if(el.dataset.m!=null)morph(+el.dataset.m,el.dataset.e||'');else if(el.dataset.slider)slide(el.dataset.slider,SL[el.dataset.slider].i,0,true)}}));
  if(!R){
  reveal('#about .tile',{x:80,rotation:6,opacity:0},{x:0,rotation:0,opacity:1,duration:.8,stagger:.12,ease:'back.out(1.8)'},'#about');
  reveal('#parents .fact',{y:60,scale:.6,opacity:0},{y:0,scale:1,opacity:1,duration:.8,stagger:.12,ease:'back.out(2)'},'#parents');
@@ -551,7 +562,7 @@ if(A){gsap.registerPlugin(ScrollTrigger);gsap.set('#blobwrap',{xPercent:0});
  gsap.from('.hero h1 span',{y:-260,rotation:'random(-40,40)',opacity:0,duration:1.1,stagger:.15,ease:'bounce.out'});
  gsap.from('.hero .pill,.hero .sub,.hero .date,.hero .venue,.hero .btns',{y:30,opacity:0,duration:.7,stagger:.12,delay:.7,ease:'back.out(1.6)'})}
  place('r')}
-function activate(el){if(el.id!='careers')pilot(false);place(el.dataset.pos);if(el.dataset.m!=null)morph(+el.dataset.m,el.dataset.e||'');else if(el.dataset.slider)slide(el.dataset.slider,SL[el.dataset.slider].i,0,true)}
+function activate(el){if(el.id!='careers')pilot(false);if(!(M.matches&&mob(el)))place(el.dataset.pos);if(el.dataset.m!=null)morph(+el.dataset.m,el.dataset.e||'');else if(el.dataset.slider)slide(el.dataset.slider,SL[el.dataset.slider].i,0,true)}
 function spy(){const y=innerHeight*.55;let hit=null;document.querySelectorAll('[data-pos]').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<=y&&r.bottom>=y)hit=el});if(hit&&hit!==spy.cur){spy.cur=hit;activate(hit)}}
 function balloonCss(i){const b=document.createElement('div'),w=46+Math.random()*30;b.className='bal';Object.assign(b.style,{left:(4+Math.random()*90)+'%',background:COL[i%7],width:w+'px',height:w*1.25+'px',animation:`rise ${12+Math.random()*9}s linear ${Math.random()*8}s infinite`});b.onclick=()=>{b.remove();setTimeout(()=>balloonCss(i),1200)};$('#play').append(b)}
 render();draw();
