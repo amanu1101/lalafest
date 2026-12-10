@@ -520,7 +520,7 @@ let sx=0,sy=0;document.querySelectorAll('.stage').forEach(st=>{st.addEventListen
 // scroll entrances: content is only hidden once JS is ready, and always revealed by IntersectionObserver
 function reveal(sel,from,to,trig){const els=document.querySelectorAll(sel),t=document.querySelector(trig);if(!els.length||!t)return;
  if(!('IntersectionObserver' in window))return;gsap.set(els,from);
- const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();gsap.to(els,{...to,onComplete:()=>gsap.set(els,{clearProps:'transform'})})}},{threshold:.12});io.observe(t)}
+ const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();gsap.to(els,{...to,onComplete:()=>gsap.set(els,{clearProps:'transform'})})}},{threshold:0,rootMargin:'0px 0px 12% 0px'});io.observe(t)}
 function burst(x,y){if(R||!A)return;for(let i=0;i<22;i++){const e=document.createElement('span'),z=8+Math.random()*10;e.className='pop';Object.assign(e.style,{width:z+'px',height:z+'px',background:COL[i%7],left:x+'px',top:y+'px'});document.body.append(e);
  gsap.to(e,{x:'random(-160,160)',y:'random(-200,60)',rotation:'random(-360,360)',opacity:0,duration:1.1,ease:'power2.out',onComplete:()=>e.remove()})}}
 function balloon(i){const p=$('#play'),b=document.createElement('div'),w=46+Math.random()*30;b.className='bal';
@@ -542,7 +542,7 @@ function wire(){if(!A)return;ScrollTrigger.getAll().forEach(t=>t.kill());gsap.se
  reveal('#about .tile',{x:80,rotation:6,opacity:0},{x:0,rotation:0,opacity:1,duration:.8,stagger:.12,ease:'back.out(1.8)'},'#about');
  reveal('#parents .fact',{y:60,scale:.6,opacity:0},{y:0,scale:1,opacity:1,duration:.8,stagger:.12,ease:'back.out(2)'},'#parents');
  reveal('#parents .faq',{x:-60,opacity:0},{x:0,opacity:1,duration:.7,stagger:.1,delay:.3,ease:'power3.out'},'#parents');
- reveal('#panel .bub',{scale:.6,x:-50,opacity:0},{scale:1,x:0,opacity:1,duration:.7,stagger:.15,ease:'back.out(1.8)'},'#panel');
+ reveal('#panel .bub',{scale:.6,x:-50,opacity:0},{scale:1,x:0,opacity:1,duration:.7,stagger:.15,ease:'back.out(1.8)'},'#panel .bubs');
  reveal('#wall .tile2',{scale:.7,y:50,opacity:0},{scale:1,y:0,opacity:1,duration:.6,stagger:.06,ease:'back.out(1.8)'},'#wall');
  reveal('#plist span',{scale:0,opacity:0},{scale:1,opacity:1,duration:.6,stagger:.04,ease:'back.out(2)'},'#plist');
  reveal('#vendors .stall',{y:90,rotation:-3,opacity:0},{y:0,rotation:0,opacity:1,duration:.9,ease:'back.out(1.5)'},'#vendors');
