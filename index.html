@@ -542,7 +542,7 @@ function wire(){if(!A)return;ScrollTrigger.getAll().forEach(t=>t.kill());gsap.se
  reveal('#about .tile',{x:80,rotation:6,opacity:0},{x:0,rotation:0,opacity:1,duration:.8,stagger:.12,ease:'back.out(1.8)'},'#about');
  reveal('#parents .fact',{y:60,scale:.6,opacity:0},{y:0,scale:1,opacity:1,duration:.8,stagger:.12,ease:'back.out(2)'},'#parents');
  reveal('#parents .faq',{x:-60,opacity:0},{x:0,opacity:1,duration:.7,stagger:.1,delay:.3,ease:'power3.out'},'#parents');
- reveal('#panel .bub',{scale:.6,x:-50,opacity:0},{scale:1,x:0,opacity:1,duration:.7,stagger:.15,ease:'back.out(1.8)'},'#panel .bubs');
+ if(!M.matches)reveal('#panel .bub',{scale:.6,x:-50,opacity:0},{scale:1,x:0,opacity:1,duration:.7,stagger:.15,ease:'back.out(1.8)'},'#panel .bubs');
  reveal('#wall .tile2',{scale:.7,y:50,opacity:0},{scale:1,y:0,opacity:1,duration:.6,stagger:.06,ease:'back.out(1.8)'},'#wall');
  reveal('#plist span',{scale:0,opacity:0},{scale:1,opacity:1,duration:.6,stagger:.04,ease:'back.out(2)'},'#plist');
  reveal('#vendors .stall',{y:90,rotation:-3,opacity:0},{y:0,rotation:0,opacity:1,duration:.9,ease:'back.out(1.5)'},'#vendors');
